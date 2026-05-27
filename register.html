@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Cabetican ES</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url("logo.png") no-repeat center/cover;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* 🔥 GLASS REGISTER BOX */
+        .register-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 40px;
+            width: 350px;
+            border-radius: 16px;
+            text-align: center;
+
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .register-box h2 {
+            margin-bottom: 20px;
+        }
+
+        /* ✨ INPUTS */
+        .register-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+
+            background: rgba(255,255,255,0.1);
+            color: white;
+            outline: none;
+        }
+
+        .register-box input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* PASSWORD CONTAINER */
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 13px;
+            color: white;
+            user-select: none;
+        }
+
+        /* 🔘 BUTTON */
+        .register-box button {
+            width: 100%;
+            padding: 12px;
+
+            background: rgba(255,255,255,0.2);
+            color: white;
+
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .register-box button:hover {
+            background: rgba(255,255,255,0.35);
+        }
+
+        /* LOGIN LINK */
+        .login-link {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* LOGO */
+        .logo {
+            width: 60px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* 🔥 ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s ease forwards;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <img src="logo.png" class="logo">
+
+    <h2>Create Account</h2>
+
+    <form onsubmit="return register()">
+
+
+
+        <input type="text" id="username" placeholder="Gmail" required>
+
+        <!-- PASSWORD -->
+        <div class="password-container">
+            <input type="password" id="password" placeholder="Password" required>
+            <span class="toggle-password" onclick="togglePassword('password', this)">
+                Show
+            </span>
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="password-container">
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+            <span class="toggle-password"  onclick="togglePassword('confirmPassword', this)">
+                Show
+            </span>
+        </div>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="index.html">Login</a>
+    </div>
+
+    <div class="footer">
+        Cabetican Elementary School
+    </div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAt9S8ng8HxWmSYand9RqXx0HuHlwAO-ms",
+  authDomain: "cabeticanes-2e0ee.firebaseapp.com",
+  projectId: "cabeticanes-2e0ee",
+  storageBucket: "cabeticanes-2e0ee.firebasestorage.app",
+  messagingSenderId: "729330900733",
+  appId: "1:729330900733:web:f7f9a142b5e9742ac66894",
+  measurementId: "G-W81PQCD0VZ"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.register = function(){
+
+  const email = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if(password !== confirm){
+    alert("Passwords do not match!");
+    return false;
+  }
+
+  createUserWithEmailAndPassword(auth, email, password)
+
+  .then(() => {
+    alert("Registered Successfully!");
+
+    window.location.href = "index.html";
+  })
+
+  .catch((error) => {
+    alert(error.message);
+  });
+
+  return false;
+}
+
+</script>
+
+</body>
+</html>
